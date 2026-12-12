@@ -1432,8 +1432,8 @@ class FetcherThread(QThread):
             department        = safe_get(row, 5)
             subject           = safe_get(row, 6, "No Subject")
             block             = safe_get(row, 7)
-            specific_location = safe_get(row, 8)
-            room_type         = safe_get(row, 9)
+            room_type         = safe_get(row, 8)
+            specific_location = safe_get(row, 9)
             priority          = safe_get(row, 10, "Medium")
             category          = safe_get(row, 11)
             sub_category      = next(

@@ -99,8 +99,20 @@ Copy the template and fill in your details:
 
 ```bash
 # macOS
-mkdir -p ~/Library/Application\ Support/SchoolMaintenance
-cp school_settings.example.json ~/Library/Application\ Support/SchoolMaintenance/school_settings.json
+mkdir -p "$HOME/Library/Application Support/SchoolMaintenance"
+cp school_settings.example.json "$HOME/Library/Application Support/SchoolMaintenance/school_settings.json"
+```
+
+```powershell
+# Windows (PowerShell)
+New-Item -ItemType Directory -Force "$env:APPDATA\SchoolMaintenance"
+Copy-Item school_settings.example.json "$env:APPDATA\SchoolMaintenance\school_settings.json"
+```
+
+```bash
+# Linux
+mkdir -p "$HOME/.local/share/SchoolMaintenance"
+cp school_settings.example.json "$HOME/.local/share/SchoolMaintenance/school_settings.json"
 ```
 
 Then edit `school_settings.json`:
@@ -133,10 +145,10 @@ You can also configure everything from inside the app under **Settings → Email
 
 ### Preparing the Google Form
 
-The ingestion expects these columns, in this order:
+The ingestion reads the published CSV **positionally**, so only the column *order* matters — the header text can be anything you like. These are the fields each column carries:
 
-| # | Column | # | Column |
-|---|--------|---|--------|
+| # | Field | # | Field |
+|---|-------|---|-------|
 | 1 | Timestamp | 11 | Priority (Urgent/High/Medium/Low) |
 | 2 | Verified Email | 12 | Category |
 | 3 | Full Name | 13-17 | Sub-Category (branching — only one populated) |
@@ -147,6 +159,10 @@ The ingestion expects these columns, in this order:
 | 8 | Block | | |
 | 9 | Room Type | | |
 | 10 | Specific Location | | |
+
+The Timestamp column should use the form's default `DD/MM/YYYY HH:MM:SS` format. ISO-8601 timestamps are also accepted.
+
+> If you rename or reorder columns in the form, update the mapping in `School_Maintenance_App.py` (`FetcherThread._process`) and `background_fetcher.py` to match — both read by position, not by header name.
 
 Publish the sheet as CSV: **File → Share → Publish to web → CSV format**, then paste the URL into `csv_url`.
 
@@ -251,7 +267,7 @@ The `logo_1024.png`, `logo.icns`, `logo.ico` and `splash.png` committed here are
 For a live deployment, install your own logo outside the repository:
 
 ```bash
-cp /path/to/your/logo.png ~/Library/Application\ Support/SchoolMaintenance/logo.png
+cp /path/to/your/logo.png "$HOME/Library/Application Support/SchoolMaintenance/logo.png"
 ```
 
 and reference it from `school_settings.json`:
