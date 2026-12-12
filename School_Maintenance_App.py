@@ -418,6 +418,24 @@ def safe_get(row, idx: int, default: str = "") -> str:
         return default
 
 
+def parse_datetime(series):
+    """
+    Parse a timestamp column that may hold either format:
+      * DD/MM/YYYY HH:MM:SS  — as exported by a Google Form CSV
+      * ISO-8601             — as written by the app itself (last_updated,
+                               resolution_date)
+    ISO is tried first because parsing an ISO string with dayfirst=True
+    silently yields the wrong date or NaT.
+    """
+    out = pd.to_datetime(series, errors="coerce", format="ISO8601")
+    missing = out.isna()
+    if missing.any():
+        out.loc[missing] = pd.to_datetime(
+            series[missing], errors="coerce", dayfirst=True
+        )
+    return out
+
+
 def generate_ticket_id(conn, prefix: str) -> str:
     c = conn.cursor()
     year = datetime.now().year
@@ -694,7 +712,7 @@ class ExportDialog(QDialog):
         if not self.all_dates_chk.isChecked() and "timestamp" in df.columns:
             from_dt = pd.Timestamp(self.from_date.date().toPyDate())
             to_dt   = pd.Timestamp(self.to_date.date().toPyDate()) + pd.Timedelta(days=1)
-            df["_ts"] = pd.to_datetime(df["timestamp"], errors="coerce", dayfirst=True)
+            df["_ts"] = parse_datetime(df["timestamp"])
             df = df[(df["_ts"] >= from_dt) & (df["_ts"] < to_dt)].drop(columns=["_ts"])
 
         sel = self.status_cl.checked_texts()
@@ -801,7 +819,7 @@ class ExportDialog(QDialog):
 
                 if "timestamp" in df.columns:
                     df_t = df.copy()
-                    df_t["_ts"] = pd.to_datetime(df_t["timestamp"], errors="coerce", dayfirst=True)
+                    df_t["_ts"] = parse_datetime(df_t["timestamp"])
                     df_t["Week"] = df_t["_ts"].dt.to_period("W").astype(str)
                     weekly = df_t.groupby("Week").size().reset_index(name="Tickets Logged")
                     weekly.to_excel(xw, sheet_name="Weekly Trend", index=False)
@@ -1503,7 +1521,7 @@ class FetcherThread(QThread):
         )
         for tid, ts_str, priority in c.fetchall():
             try:
-                submitted = pd.to_datetime(ts_str, dayfirst=True).to_pydatetime()
+                submitted = parse_datetime(pd.Series([ts_str])).iloc[0].to_pydatetime()
                 if submitted.tzinfo:
                     submitted = submitted.replace(tzinfo=None)
             except Exception:
@@ -2451,7 +2469,7 @@ class MainWindow(QMainWindow):
 
         df = self.df.copy()
         if "timestamp" in df.columns:
-            df["_ts"] = pd.to_datetime(df["timestamp"], errors="coerce", dayfirst=True)
+            df["_ts"] = parse_datetime(df["timestamp"])
             df_filt   = df[(df["_ts"] >= an_from_dt) & (df["_ts"] < an_to_dt)].copy()
         else:
             df_filt = df.copy()
@@ -2622,9 +2640,7 @@ class MainWindow(QMainWindow):
                 df_filt["resolution_date"].notna() & (df_filt["resolution_date"] != "")
             ].copy()
             if not df_res.empty:
-                df_res["_res"] = pd.to_datetime(
-                    df_res["resolution_date"], errors="coerce", dayfirst=True
-                )
+                df_res["_res"] = parse_datetime(df_res["resolution_date"])
                 df_res["hrs"] = (
                     df_res["_res"] - df_res["_ts"]
                 ).dt.total_seconds() / 3600
