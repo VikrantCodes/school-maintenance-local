@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Build artifacts
+build/
+dist/
+Release/
+
+# PyInstaller
+*.pkg
+*.dmg
+*.zip
+
+# Local data (OS app-data directory is used at runtime, not committed)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Configuration with real secrets (keep only *.example.json in the repo)
+school_settings.json
+*.env
+local_settings.json
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+daemon.log
+
+# Exports / Reports
+*_Report_*.html
+*_Tickets_*.csv
+*_Maintenance_*.xlsx
+
+# Backup files
+*.bak
+*.backup
+bckup.py

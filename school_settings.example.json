@@ -1,0 +1,30 @@
+{
+  "_comment": "PLACEHOLDER CONFIG — copy this file to your OS app-data folder and replace every YOUR_* value with your real credentials. Never commit real credentials.",
+  "sender_email": "YOUR_SENDER_EMAIL@example.com",
+  "sender_password": "YOUR_APP_PASSWORD_HERE",
+  "admin_email": "YOUR_ADMIN_EMAIL@example.com",
+  "csv_url": "https://docs.google.com/spreadsheets/d/e/YOUR_SHEET_ID/pub?output=csv",
+  "school_prefix": "SCHOOL",
+  "poll_interval": 10,
+  "logo_path": "logo_1024.png",
+  "sla": {
+    "Urgent": 5,
+    "High": 24,
+    "Medium": 72,
+    "Low": 168
+  },
+  "templates": {
+    "respondent_registered_subject": "[{ticket_id}] Maintenance Request Registered \u2014 {school_prefix}",
+    "respondent_registered_body": "Hello {full_name},\n\nYour maintenance request has been successfully logged:\n\n  Ticket ID   : {ticket_id}\n  Subject     : {subject}\n  Location    : {block} \u2013 {specific_location}\n  Priority    : {priority}\n\nOur facility team will address this within SLA parameters.\n\nRegards,\nFacility Management Team\n{school_prefix} International School",
+    "admin_alert_subject": "[{priority_upper}] New Ticket {ticket_id} \u2014 {category}",
+    "admin_alert_body": "A new {priority_upper} priority maintenance request has been submitted:\n\n  Ticket ID   : {ticket_id}\n  Submitted by: {full_name} ({designation}, {department})\n  Emp Code    : {emp_code}\n  Email       : {verified_email}\n  Location    : {block} \u2013 {specific_location}\n  Category    : {category} \u203a {sub_category}\n  Description : {description}",
+    "initiated_subject": "[{ticket_id}] Work Initiated on Your Request",
+    "initiated_body": "Hello {full_name},\n\nWork has been initiated on your maintenance request ({ticket_id}).\n\n  Subject     : {subject}\n  Location    : {block} \u2013 {specific_location}\n  Technician  : {assigned_to}\n\nWe will notify you once the issue is resolved.\n\nRegards,\nFacility Management Team\n{school_prefix} International School",
+    "resolved_subject": "[{ticket_id}] Maintenance Request Resolved",
+    "resolved_body": "Hello {full_name},\n\nYour maintenance request ({ticket_id}) has been marked as RESOLVED.\n\n  Location    : {block} \u2013 {specific_location}\n  Issue       : {sub_category}\n  Resolution  : {resolution_notes}\n\nPlease raise a new request if the issue recurs.\n\nRegards,\nFacility Management Team\n{school_prefix} International School",
+    "closed_subject": "[{ticket_id}] Ticket Closed \u2014 {school_prefix} Facility",
+    "closed_body": "Hello {full_name},\n\nTicket {ticket_id} has been formally closed.\n\nThank you for using the {school_prefix} Facility Management System.\n\nRegards,\nFacility Management Team\n{school_prefix} International School",
+    "info_needed_subject": "[{ticket_id}] Additional Information Required",
+    "info_needed_body": "Hello {full_name},\n\nOur facility team requires additional information to proceed with your request ({ticket_id}).\n\n  Subject     : {subject}\n\nPlease reply to this email at your earliest convenience.\n\nRegards,\nFacility Management Team\n{school_prefix} International School"
+  }
+}
